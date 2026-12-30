@@ -1,243 +1,229 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA ROASTER | محمصة أورا للقهوة المختصة</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        auraGreen: '#1b3b22',
-                        auraGreenLight: '#285231',
-                        auraOrange: '#f5820d',
-                        auraOrangeDark: '#e67e22',
-                        auraOrangeLight: '#f39c12',
-                        auraCream: '#f7f5f0',
-                        auraCard: '#ffffff',
-                        auraGold: '#e5c158',
-                    },
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        serifBrand: ['"Playfair Display"', 'Georgia', 'serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمصة أورا | AURA Roastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            auragreen: '#1b3b2b',
+            auragold: '#d4a853',
+            auraorange: '#e07a22',
+            auracream: '#f6f2e9'
+          }
         }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f7f5f0;
-            color: #1b3b22;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Realistic Pouch CSS Shadow & Shine */
-        .pouch-mockup {
-            background: linear-gradient(135deg, #2d5a34 0%, #1b3b22 45%, #122917 100%);
-            box-shadow: 
-                0 15px 25px -5px rgba(27, 59, 34, 0.35),
-                0 8px 10px -6px rgba(0, 0, 0, 0.2),
-                inset 2px 0 6px rgba(255, 255, 255, 0.15),
-                inset -3px 0 8px rgba(0, 0, 0, 0.4);
-            position: relative;
-        }
-        .pouch-seal {
-            background: linear-gradient(to bottom, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.25) 100%);
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-        }
-        .pouch-label {
-            background: linear-gradient(145deg, #f39c12 0%, #e67e22 100%);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 2px 4px rgba(0,0,0,0.15);
-        }
-        /* Smooth Drawer Transition */
-        #cartDrawer {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        #cartBackdrop {
-            transition: opacity 0.3s ease;
-        }
-        /* Toast Animation */
-        @keyframes slideUpFade {
-            0% { opacity: 0; transform: translate(-50%, 20px); }
-            15% { opacity: 1; transform: translate(-50%, 0); }
-            85% { opacity: 1; transform: translate(-50%, 0); }
-            100% { opacity: 0; transform: translate(-50%, -10px); }
-        }
-        .toast-active {
-            animation: slideUpFade 2.5s ease forwards;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f7f5f0;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #c8d1ca;
-            border-radius: 10px;
-        }
-    </style>
+      }
+    };
+  </script>
 </head>
-<body class="bg-auraCream min-h-screen flex flex-col">
-
-    <!-- Sticky Top Header -->
-    <header class="sticky top-0 z-40 bg-auraGreen text-white shadow-lg border-b-2 border-auraOrange">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <!-- Brand Identity (Right in RTL) -->
-            <div class="flex items-center gap-3">
-                <!-- Exact AURA Barista Pour-Over Logo SVG (Golden/Cream on Dark Green) -->
-                <div class="w-14 h-14 rounded-full bg-auraGreen border-2 border-auraGold/80 flex items-center justify-center shadow-md shrink-0 p-1">
-                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AURA Specialty Coffee Logo">
-                        <!-- Backward Cap Crown -->
-                        <path d="M52 29 C54 14 70 8 83 14 C91 18 96 26 95 36 L52 29 Z" fill="#e5c158"/>
-                        <!-- Cap Left Opening / Half-circle cutout -->
-                        <path d="M56 26 C57 20 65 18 68 24 L67 28 Z" fill="#1b3b22"/>
-                        <!-- Cap 3 Side Stripes -->
-                        <path d="M73 19 L90 25" stroke="#1b3b22" stroke-width="2.4" stroke-linecap="round"/>
-                        <path d="M72 24 L91 31" stroke="#1b3b22" stroke-width="2.4" stroke-linecap="round"/>
-                        <path d="M71 29 L90 36" stroke="#1b3b22" stroke-width="2.4" stroke-linecap="round"/>
-                        <!-- Backward Brim pointing right -->
-                        <path d="M93 34 L106 39 C108 40 107 44 104 43 L92 39 Z" fill="#e5c158"/>
-                        <!-- Hair tuft front left -->
-                        <path d="M53 28 C48 25 46 30 49 34 C51 36 55 36 57 34" fill="#e5c158"/>
-                        <!-- Hair back -->
-                        <path d="M93 39 C96 43 95 49 91 51 C93 53 91 57 87 57" fill="#e5c158"/>
-                        <!-- Face Profile -->
-                        <path d="M52 34 C51 42 52 49 55 53 C53 55 54 57 57 57 C59 61 63 65 69 65 C76 65 82 61 85 55 C87 53 90 50 88 45 C86 41 82 41 80 43 C80 39 78 36 74 34" stroke="#e5c158" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        <!-- Closed Eyebrow & Eye -->
-                        <path d="M56 39 C58 37.5 61 37.5 63 39" stroke="#e5c158" stroke-width="2.2" stroke-linecap="round"/>
-                        <path d="M58 45 C60 46 62 45.5 63 44.5" stroke="#e5c158" stroke-width="2.2" stroke-linecap="round"/>
-                        <!-- Happy Smile -->
-                        <path d="M60 57 C65 57.5 70 54.5 72 49" stroke="#e5c158" stroke-width="2.4" stroke-linecap="round"/>
-                        <!-- Neck & Body / T-shirt -->
-                        <path d="M74 63 C75 67 79 69 84 69 C89 69 93 66 94 61" stroke="#e5c158" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M74 69 C66 74 61 83 59 95 L79 94 C83 93 86 90 88 86 L92 71 C97 73 101 80 101 91 C99 93 93 93 89 90" fill="#e5c158"/>
-                        <!-- Upper Left Arm pouring -->
-                        <path d="M64 76 C56 70 46 62 37 64 C30 65 26 70 25 76" stroke="#e5c158" stroke-width="2.6" stroke-linecap="round"/>
-                        <!-- Pouring Stick / Handle -->
-                        <path d="M16 74 L26 73" stroke="#e5c158" stroke-width="5" stroke-linecap="round"/>
-                        <!-- Hand fingers gripping -->
-                        <path d="M25 74 C24 78 27 80 30 78 C31 80 34 80 35 77 C36 79 39 79 40 76" stroke="#e5c158" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Coffee Pour Stream & Drop -->
-                        <path d="M36 78 L36 91" stroke="#e5c158" stroke-width="2.2" stroke-linecap="round"/>
-                        <circle cx="36" cy="94" r="1.4" fill="#e5c158"/>
-                        <!-- Lower Right Arm holding Mug -->
-                        <path d="M88 89 C82 95 73 98 63 98 C56 98 51 97 49 99 C48 101 51 103 55 103" stroke="#e5c158" stroke-width="2.6" stroke-linecap="round"/>
-                        <path d="M90 88 C95 92 98 97 96 102 C92 108 82 112 68 112 C56 112 49 111 47 107" stroke="#e5c158" stroke-width="2.6" stroke-linecap="round"/>
-                        <!-- Mug Handle -->
-                        <path d="M44 99 C49 99 50 105 45 106" stroke="#e5c158" stroke-width="2.2" stroke-linecap="round"/>
-                        <!-- Coffee Mug -->
-                        <path d="M27 97 L45 96 C46 106 42 114 36 114 C30 114 26 107 27 97 Z" fill="#e5c158"/>
-                        <path d="M30 101 C30 105 31 108 32 110" stroke="#1b3b22" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="font-serifBrand text-xl sm:text-2xl font-bold tracking-widest text-auraGold leading-none">AURA</h1>
-                    <p class="text-[9px] sm:text-[10px] tracking-[0.2em] text-gray-200 font-semibold uppercase mt-0.5">SPECIALTY COFFEE</p>
-                    <p class="text-[10px] text-gray-300 leading-tight">محمصة أورا للقهوة المختصة</p>
-                </div>
-            </div>
-
-            <!-- Prominent Orange Cart Button (Left in RTL) -->
-            <button onclick="openCart()" class="bg-gradient-to-l from-auraOrange to-auraOrangeLight hover:from-orange-600 hover:to-amber-500 text-white font-bold px-3.5 sm:px-4 py-2 rounded-full shadow-md flex items-center gap-2 transition transform active:scale-95">
-                <i class="fa-solid fa-cart-shopping text-sm sm:text-base"></i>
-                <span class="text-xs sm:text-sm">السلة</span>
-                <span id="headerCartCount" class="bg-auraGreen text-auraGold text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-inner">0</span>
-            </button>
+<body class="bg-auracream text-auragreen min-h-screen flex flex-col">
+  <header class="bg-auragreen text-auracream border-b-4 border-auraorange sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full border-2 border-auragold flex items-center justify-center bg-auragreen shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9 text-auragold fill-none stroke-current" stroke-width="2.5">
+            <circle cx="32" cy="20" r="8" />
+            <path d="M16 48c0-9 7-15 16-15s16 6 16 15" />
+            <path d="M24 27c2 3 14 3 16 0" />
+          </svg>
         </div>
-    </header>
+        <div>
+          <div class="font-extrabold text-lg tracking-wide text-auragold">AURA</div>
+          <div class="text-[11px] uppercase tracking-widest text-auracream/85">SPECIALTY COFFEE</div>
+          <div class="text-xs text-auracream">محمصة أورا للقهوة المختصة</div>
+        </div>
+      </div>
 
-    <!-- Hero Banner / Title Section -->
-    <section class="max-w-5xl w-full mx-auto px-4 pt-6 pb-4 text-center">
-        <span class="inline-block text-xs font-bold text-auraOrange bg-auraOrange/10 border border-auraOrange/25 px-3 py-1 rounded-full mb-2">
-            إصدارات المحمصة المختارة
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-auraGreen mb-1.5">محاصيلنا المختصة</h2>
-        <p class="text-xs sm:text-sm text-gray-600 max-w-md mx-auto">
-            جميع العبوات بوزن <span class="font-bold text-auraGreen">250 جرام</span> • اختر درجة الطحن المناسبة وأضفها للسلة
-        </p>
+      <button id="openCartBtn" type="button" class="bg-auraorange text-white font-bold px-4 py-2 rounded-xl flex items-center gap-2 shadow hover:opacity-95 transition">
+        <span>السلة</span>
+        <span id="cartCount" class="bg-auragreen text-auragold text-xs px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 py-8 flex-1">
+    <section class="text-center mb-8">
+      <h1 class="text-3xl font-extrabold mb-2">محاصيلنا المختصة</h1>
+      <p class="text-sm text-auragreen/80">جميع العبوات بوزن 250 جرام • اختر درجة الطحن المناسبة وأضفها للسلة</p>
     </section>
 
-    <!-- Products Grid -->
-    <main class="max-w-5xl w-full mx-auto px-4 pb-16 flex-1">
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Products will be injected here via JS -->
-        </div>
-    </main>
+    <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="bg-auraGreen text-gray-300 text-center py-6 px-4 border-t border-auraGreenLight">
-        <div class="max-w-5xl mx-auto flex flex-col items-center gap-2">
-            <span class="text-auraGold font-black tracking-widest text-sm">AURA ROASTER</span>
-            <p class="text-xs text-gray-300">محمصة أورا للقهوة المختصة — حُمّصت بدقة شغفاً بكوبك</p>
-            <p class="text-[11px] text-gray-400 mt-1">© 2026 جميع الحقوق محفوظة</p>
-        </div>
-    </footer>
+  <div id="cartModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-auracream text-auragreen rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-auragreen/15 pb-3 mb-4">
+        <h2 class="text-xl font-extrabold">سلة الطلب</h2>
+        <button id="closeCartBtn" type="button" class="text-sm font-bold px-3 py-1 rounded-lg bg-auragreen/10">إغلاق</button>
+      </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-auraGreen text-white px-5 py-3 rounded-2xl shadow-2xl border border-auraGold/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold opacity-0 pointer-events-none">
-        <i class="fa-solid fa-circle-check text-auraOrangeLight text-base"></i>
-        <span id="toastMessage">تمت الإضافة إلى السلة بنجاح</span>
+      <div id="cartItems" class="space-y-3 mb-4 text-sm"></div>
+      <div class="flex justify-between font-extrabold text-base border-t border-auragreen/15 pt-3 mb-4">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج.م</span>
+      </div>
+
+      <form id="orderForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">الاسم الكامل</label>
+          <input id="customerName" type="text" required class="w-full rounded-xl border border-auragreen/25 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-auraorange" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">رقم الهاتف</label>
+          <input id="customerPhone" type="tel" required class="w-full rounded-xl border border-auragreen/25 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-auraorange" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">العنوان بالتفصيل</label>
+          <textarea id="customerAddress" rows="2" required placeholder="المحافظة، المنطقة، الشارع..." class="w-full rounded-xl border border-auragreen/25 bg-white px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-auraorange"></textarea>
+        </div>
+        <div id="formError" class="hidden bg-red-100 text-red-700 text-xs font-bold p-2.5 rounded-xl"></div>
+        <button type="submit" class="w-full bg-auragreen text-auragold font-extrabold py-3 rounded-xl hover:opacity-95 transition">
+          إتمام الطلب عبر الواتساب
+        </button>
+      </form>
     </div>
+  </div>
 
-    <!-- Cart Drawer Backdrop -->
-    <div id="cartBackdrop" onclick="closeCart()" class="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 hidden opacity-0"></div>
+  <footer class="bg-auragreen text-auracream text-center py-6 px-4 mt-10">
+    <div class="text-auragold font-extrabold text-lg">AURA</div>
+    <div class="text-auragold font-bold text-sm tracking-widest mb-1">ROASTER</div>
+    <p class="text-xs text-auracream/85">محمصة أورا للقهوة المختصة — حُمّصت بدقة شغفاً بكوبك</p>
+    <p class="text-[11px] text-auracream/65 mt-2">© 2026 جميع الحقوق محفوظة</p>
+  </footer>
 
-    <!-- Slide-over Cart Drawer -->
-    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-auraCream z-50 shadow-2xl flex flex-col translate-x-[-100%]">
-        <!-- Drawer Header -->
-        <div class="bg-auraGreen text-white px-5 py-4 flex items-center justify-between border-b-2 border-auraOrange">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-bag-shopping text-auraOrangeLight text-lg"></i>
-                <h3 class="text-lg font-bold">سلة الطلبات</h3>
-                <span id="drawerCartCount" class="bg-auraOrange text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+  <script>
+    const WHATSAPP_NUMBER = '201115552660';
+    const GRINDS = ['حب كامل (Whole Bean)', 'V60 / فلتر', 'إسبريسو', 'تركي'];
+
+    const PRODUCTS = [
+      { id: 'hembela', name: 'إثيوبي همبيلا', origin: 'إثيوبيا • همبيلا', notes: 'خوخ، ياسمين، حلاوة فاكهية', price: 420 },
+      { id: 'guji', name: 'قوجي', origin: 'إثيوبيا • قوجي', notes: 'توت أزرق، كركديه، قوام حريري', price: 430 },
+      { id: 'chelchele', name: 'إثيوبي شيلشيلي', origin: 'إثيوبيا • يدغاتشيف', notes: 'برغموت، مشمش، إيحاءات زهرية', price: 440 },
+      { id: 'cauca', name: 'كولومبيا كاوكا', origin: 'كولومبيا • كاوكا', notes: 'كراميل، تفاح أحمر، توازن واضح', price: 410 },
+      { id: 'sargimore', name: 'سالفادور سارجيمور', origin: 'السلفادور', notes: 'بندق، شوكولاتة بالحليب، لوز', price: 395 },
+      { id: 'worka', name: 'إثيوبيا أوراقا', origin: 'إثيوبيا • أوراقا', notes: 'حمضيات ناعمة، عسل، نهاية نظيفة', price: 435 },
+      { id: 'aura-blend', name: 'توليفة أورا الخاصة', origin: 'مزيج مختص', notes: 'كاكاو داكن، كراميل، مناسب للإسبريسو والفلتر', price: 380 }
+    ];
+
+    const cart = [];
+    const productsGrid = document.getElementById('productsGrid');
+    const cartModal = document.getElementById('cartModal');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartCountEl = document.getElementById('cartCount');
+    const formErrorEl = document.getElementById('formError');
+
+    function renderProducts() {
+      productsGrid.innerHTML = PRODUCTS.map((p, idx) => `
+        <article class="bg-white rounded-2xl border border-auragreen/15 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-auraorange">${p.origin}</span>
+              <span class="text-sm font-extrabold text-auragreen">${p.price} ج.م</span>
             </div>
-            <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark text-base"></i>
+            <h3 class="text-lg font-extrabold mb-1">${p.name}</h3>
+            <p class="text-xs text-auragreen/75 mb-4">${p.notes}</p>
+          </div>
+          <div class="space-y-2.5">
+            <select id="grind-${idx}" class="w-full rounded-xl border border-auragreen/25 bg-auracream px-3 py-2 text-xs font-bold">
+              ${GRINDS.map(g => `<option value="${g}">${g}</option>`).join('')}
+            </select>
+            <button type="button" onclick="addToCart('${p.id}', ${idx})" class="w-full bg-auragreen text-auragold font-bold py-2.5 rounded-xl hover:opacity-95 transition text-sm">
+              أضف للسلة (250g)
             </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(productId, idx) {
+      const product = PRODUCTS.find(item => item.id === productId);
+      const grind = document.getElementById(`grind-${idx}`).value;
+      const existing = cart.find(item => item.id === product.id && item.grind === grind);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, grind, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      cartCountEl.textContent = totalQty;
+      cartTotalEl.textContent = `${totalPrice} ج.م`;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="text-auragreen/70 text-center py-4">السلة فارغة حالياً.</p>';
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item, i) => `
+        <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-auragreen/15">
+          <div>
+            <div class="font-bold">${item.name} × ${item.qty}</div>
+            <div class="text-xs text-auragreen/70">الطحن: ${item.grind}</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-bold">${item.price * item.qty} ج.م</span>
+            <button type="button" onclick="removeFromCart(${i})" class="text-xs text-red-600 font-bold">حذف</button>
+          </div>
         </div>
+      `).join('');
+    }
 
-        <!-- Drawer Scrollable Body -->
-        <div class="flex-1 overflow-y-auto p-4 space-y-4">
-            <!-- Cart Items List -->
-            <div id="cartItemsContainer" class="space-y-3">
-                <!-- Empty state or items injected via JS -->
-            </div>
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      updateCartUI();
+      cartModal.classList.remove('hidden');
+      cartModal.classList.add('flex');
+    });
 
-            <!-- Customer Details Form (Shown when cart has items) -->
-            <div id="checkoutFormSection" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-gray-200/80 space-y-3">
-                <h4 class="text-sm font-bold text-auraGreen border-b border-gray-100 pb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-truck-fast text-auraOrange"></i> بيانات التوصيل
-                </h4>
+    document.getElementById('closeCartBtn').addEventListener('click', () => {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+    });
 
-                <div>
-                    <label for="customerName" class="block text-xs font-bold text-gray-700 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
-                    <input type="text" id="customerName" placeholder="مثال: أحمد محمد" 
-                        class="w-full bg-auraCream border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-auraOrange focus:ring-1 focus:ring-auraOrange transition">
-                </div>
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      formErrorEl.classList.add('hidden');
 
-                <div>
-                    <label for="customerPhone" class="block text-xs font-bold text-gray-700 mb-1">رقم الهاتف <span class="text-red-500">*</span></label>
-                    <input type="tel" id="customerPhone" placeholder="مثال: 01012345678" 
-                        class="w-full bg-auraCream border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-auraOrange focus:ring-1 focus:ring-auraOrange transition" dir="ltr" style="text-align: right;">
-                </div>
+      if (cart.length === 0) {
+        formErrorEl.textContent = 'أضف محصولاً واحداً على الأقل قبل إتمام الطلب.';
+        formErrorEl.classList.remove('hidden');
+        return;
+      }
 
-                <div>
-                    <label for="customerAddress" class="block text-xs font-bold text-gray-700 mb-1">العنوان بالتفصيل <span class="text-red-500">*</span></label>
-                    <textarea id="customerAddress" rows="2" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة والشقة" 
-                        class="w-full bg-auraCream border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-800 focus:outline-none focus:border-auraOrange focus:ring-1 focus:ring-auraOrange transition resize-none"></textarea>
-                </div>
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-                <!-- Validation Error Box -->
-                <div id="formError" class="hidden bg-red-
+      const lines = [
+        'طلب جديد — محمصة أورا (AURA Roastery)',
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `العنوان: ${address}`,
+        '--- المنتجات ---',
+        ...cart.map(i => `• ${i.name} (250g) | ${i.grind} | الكمية: ${i.qty} | ${i.price * i.qty} ج.م`),
+        `الإجمالي: ${total} ج.م`
+      ];
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
